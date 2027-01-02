@@ -1,0 +1,172 @@
+/* Seguimiento de envíos: los valores son los de marca/tokens.css (manual de Fito del 23/11/2026), copiados y no tipeados.
+   Sin sombras ni degradés; el estado va siempre con glifo y texto, nunca solo con color. */
+:root {
+  --arena: #F5EEDC;
+  --mandarina: #FF8856;
+  --petroleo: #173D43;
+  --sage: #C9DFB5;
+  --linea: #E2D7BD;
+  --pista: #E3E0D0;
+  --crema: #FBF7EE;
+  --eje: #9FB0A8;
+  --albahaca: #2F8A5B;
+  --albahaca-tinte: #D3E6CB;
+  --albahaca-tinta: #1D5A3B;
+  --azafran: #E3A92B;
+  --azafran-tinte: #F6E2AE;
+  --azafran-tinta: #6E5010;
+  --pimenton: #C23F3A;
+  --pimenton-tinte: #F3CEC5;
+  --pimenton-tinta: #842521;
+  --texto: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --dato: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--arena); color: var(--petroleo); font-family: var(--texto); font-size: 15px; line-height: 1.45; }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+h1 { font-size: 30px; line-height: 1.1; }
+h2 { font-size: 22px; margin: 40px 0 10px; display: flex; align-items: baseline; gap: 10px; }
+h3 { font-size: 16px; margin: 26px 0 8px; display: flex; align-items: baseline; gap: 10px; }
+p { margin: 0 0 10px; }
+code { font-family: var(--dato); font-size: 12px; overflow-wrap: anywhere; }
+.mono { font-family: var(--dato); font-size: 12px; white-space: nowrap; }
+.suave { opacity: 0.72; }
+.cuenta { font-family: var(--dato); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.72; font-weight: 400; }
+
+.cabecera { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.cabecera svg { flex: none; }
+.meta { font-family: var(--dato); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; margin: 6px 0 0; opacity: 0.8; }
+.aviso { background: var(--azafran-tinte); color: var(--azafran-tinta); border-radius: 12px; padding: 10px 14px; margin: 18px 0 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 24px; }
+.tile { background: var(--crema); border: 1px solid var(--linea); border-radius: 18px; padding: 14px 16px; }
+.tile-rotulo { font-family: var(--dato); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+.tile-valor { font-size: 34px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tile-nota { font-size: 13px; opacity: 0.72; }
+.tile.mal { background: var(--pimenton-tinte); border-color: var(--pimenton-tinte); color: var(--pimenton-tinta); }
+.tile.mal .tile-rotulo, .tile.mal .tile-nota { opacity: 1; }
+
+/* Chips de estado: fondo en el tinte y texto en su tinta; el glifo dice lo mismo que el color. */
+.chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 10px 2px 8px; font-size: 12px; font-weight: 600;
+        white-space: nowrap; background: var(--pista); color: var(--petroleo); border: 1px solid transparent; }
+.chip .glifo { font-family: var(--dato); font-size: 11px; }
+.chip.enviado { background: var(--albahaca-tinte); color: var(--albahaca-tinta); }
+.chip.parcial, .chip.observado { background: var(--azafran-tinte); color: var(--azafran-tinta); }
+.chip.no_salio { background: var(--pimenton-tinte); color: var(--pimenton-tinta); }
+.chip.pendiente, .chip.no_tocaba, .chip.no_oficial { background: transparent; border-color: var(--eje); }
+.chip.sin_dato { background: transparent; border: 1px dashed var(--eje); }
+.tag { display: inline-block; border-radius: 3px; padding: 1px 7px; font-size: 12px; font-weight: 600; background: var(--pista); }
+.tag.activo { background: var(--sage); }
+
+/* Los casos que no salieron: una tarjeta que se abre. */
+details > summary { cursor: pointer; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after { content: "+"; font-family: var(--dato); font-size: 15px; margin-left: auto; padding-left: 10px; opacity: 0.7; flex: none; }
+details[open] > summary::after { content: "−"; }
+summary:focus-visible, .pill:focus-visible { outline: 2px solid var(--petroleo); outline-offset: 2px; }
+.casos { display: grid; gap: 8px; }
+.caso { background: var(--crema); border: 1px solid var(--linea); border-radius: 18px; }
+.caso > summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 11px 16px; }
+.caso-titulo { font-weight: 600; }
+.caso-breve { opacity: 0.78; flex: 1 1 320px; min-width: 0; }
+.plegado { margin-top: 16px; }
+.plegado > summary { display: flex; align-items: baseline; gap: 10px; font-weight: 500; font-size: 16px; padding: 6px 0; max-width: 420px; }
+.plegado > .casos { margin-top: 8px; }
+.vacio { background: var(--albahaca-tinte); color: var(--albahaca-tinta); border-radius: 12px; padding: 10px 14px; display: inline-block; }
+
+.detalle { margin: 0; padding: 4px 16px 16px; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 8px 16px; border-top: 1px solid var(--linea); padding-top: 14px; }
+.detalle dt { font-family: var(--dato); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; padding-top: 2px; }
+.detalle dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.registro { border-collapse: collapse; width: 100%; font-size: 13px; }
+.registro th { text-align: left; font-family: var(--dato); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 400; opacity: 0.8; }
+.registro th, .registro td { padding: 4px 10px 4px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.registro td:last-child { overflow-wrap: anywhere; }
+
+/* Todos los envíos: una fila por envío con la tira de la ventana. */
+.barra { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 10px; }
+.filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { font: inherit; font-size: 13px; font-weight: 600; color: var(--petroleo); background: transparent; border: 1px solid var(--petroleo);
+        border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+.pill.activa { background: var(--mandarina); border-color: var(--mandarina); }
+.leyenda { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 12px; }
+.leyenda-item { display: inline-flex; align-items: center; gap: 5px; }
+.lista-envios { background: var(--crema); border: 1px solid var(--linea); border-radius: 18px; overflow: hidden; }
+.envio + .envio { border-top: 1px solid var(--linea); }
+.envio[hidden] { display: none; }
+.envio > summary { display: grid; grid-template-columns: minmax(180px, 1.3fr) 110px minmax(200px, 1.4fr) minmax(0, 2.2fr) 24px; align-items: center; gap: 6px 14px; padding: 10px 16px; }
+.envio > summary::after { margin-left: 0; padding-left: 0; justify-self: end; }
+.envio-nombre { font-weight: 600; }
+.envio-ultimo { font-size: 13px; }
+.tira { display: flex; flex-wrap: wrap; gap: 3px; }
+.celda { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 4px; font-family: var(--dato);
+         font-size: 9px; line-height: 1; background: var(--pista); color: var(--petroleo); border: 1px solid transparent; flex: none; }
+.celda.enviado { background: var(--albahaca); color: var(--crema); }
+.celda.parcial, .celda.observado { background: var(--azafran); border-color: var(--petroleo); }
+.celda.no_salio { background: var(--pimenton); color: var(--crema); }
+.celda.pendiente { background: transparent; border-color: var(--eje); }
+.celda.sin_dato { background: transparent; border: 1px dashed var(--eje); }
+.envio-cuerpo { padding: 4px 16px 16px; border-top: 1px solid var(--linea); }
+.declaracion { margin: 12px 0; font-size: 13px; max-width: 90ch; }
+.periodos { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.periodo-linea, .periodo > summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 5px 0; font-size: 13px; }
+.periodos .chip { min-width: 96px; }
+.periodo-nombre { font-weight: 600; min-width: 130px; }
+.periodo > .detalle { border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px; margin: 4px 0 10px; background: var(--arena); }
+
+footer { margin-top: 44px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: 13px; opacity: 0.78; }
+footer p { margin-bottom: 4px; }
+
+@media (max-width: 760px) {
+  .envio > summary { grid-template-columns: minmax(0, 1fr) auto 24px; }
+  .envio-ultimo { grid-column: 1 / -1; grid-row: 2; }
+  .tira { grid-column: 1 / -1; grid-row: 3; }
+  .detalle { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .detalle dd { margin-bottom: 8px; }
+}
+
+/* Lo que suma la app sobre la página: la barra de estado del insumo, el botón de actualizar y los avisos. */
+.cabecera .espacio { flex: 1 1 auto; }
+.boton { font: inherit; font-size: 13px; font-weight: 600; color: var(--petroleo); background: var(--mandarina); border: 1px solid var(--mandarina);
+         border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+.boton[disabled] { background: var(--pista); border-color: var(--pista); cursor: default; }
+.boton:focus-visible { outline: 2px solid var(--petroleo); outline-offset: 2px; }
+.aviso.grave { background: var(--pimenton-tinte); color: var(--pimenton-tinta); }
+.aviso + .aviso { margin-top: 8px; }
+.sin-insumo { background: var(--crema); border: 1px solid var(--linea); border-radius: 18px; padding: 20px; margin-top: 24px; }
+
+.grupo[hidden] { display: none; }
+
+/* Los disparos: cada corrida del timer, cómo terminó y qué hizo. */
+.disparos { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.disparo-linea { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 3px 0; font-size: 13px; }
+.disparo-efecto { font-weight: 600; }
+.disparo-efecto.bien { color: var(--albahaca-tinta); }
+.disparo-efecto.mal { color: var(--pimenton-tinta); }
+.disparo-hoy { display: grid; grid-template-columns: 52px minmax(150px, 1fr) minmax(150px, 1fr) minmax(0, 2.4fr); gap: 4px 14px; align-items: baseline;
+               padding: 8px 16px; font-size: 13px; }
+.disparo-hoy + .disparo-hoy { border-top: 1px solid var(--linea); }
+.disparo-unidad { font-weight: 600; }
+.plegado > .lista-envios { margin-top: 8px; }
+@media (max-width: 760px) { .disparo-hoy { grid-template-columns: 52px minmax(0, 1fr); } .disparo-hoy .disparo-envios, .disparo-hoy > .suave { grid-column: 2; } }
+
+/* En el celular, el resumen entra en dos renglones y lo que no salió queda a la vista sin bajar una pantalla. */
+@media (max-width: 760px) {
+  .tiles { grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 16px; }
+  .tile { grid-column: span 2; padding: 10px 12px; border-radius: 14px; }
+  .tile:nth-child(n+4) { grid-column: span 3; }
+  .tile-rotulo { font-size: 9.5px; letter-spacing: 0.06em; }
+  .tile-valor { font-size: 26px; }
+  .tile-nota { font-size: 11px; line-height: 1.3; }
+}
+
+/* El pedido de la clave, solo en el sitio público (pages/descifrar.js). */
+.acceso { background: var(--crema); border: 1px solid var(--linea); border-radius: 18px; padding: 20px; margin-top: 24px; }
+.acceso p { margin-bottom: 12px; }
+.acceso form { display: flex; gap: 8px; flex-wrap: wrap; }
+.acceso input { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 16px; color: var(--petroleo); background: var(--arena);
+                border: 1px solid var(--linea); border-radius: 999px; padding: 8px 14px; }
+.acceso input:focus-visible { outline: 2px solid var(--petroleo); outline-offset: 2px; }
+footer a { color: inherit; }
+.acceso-ver { display: block; margin-top: 10px; font-size: 13px; opacity: 0.8; }
+.acceso-ver input { vertical-align: middle; }
